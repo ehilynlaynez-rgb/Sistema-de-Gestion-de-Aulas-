@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin · Intecap</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen bg-slate-950 text-white">
+  <div class="max-w-7xl mx-auto p-6">
+    <h2 class="text-2xl font-bold">Administración</h2>
+    <div class="grid md:grid-cols-2 gap-6 mt-6">
+      <div class="rounded-2xl p-4 bg-slate-900/60 border border-slate-800">
+        <h3 class="text-xl font-bold">Aulas</h3>
+        <form id="roomForm" class="mt-3 grid grid-cols-7 gap-3">
+          <input id="roomName" placeholder="Nombre" class="rounded-xl px-3 py-2 col-span-3 bg-slate-800 border border-slate-700"/>
+          <input id="roomModule" placeholder="Módulo" class="rounded-xl px-3 py-2 col-span-2 bg-slate-800 border border-slate-700"/>
+          <input id="roomColor" type="color" value="#0ea5e9" class="rounded-xl px-2 py-2 col-span-1"/>
+          <button class="bg-blue-700 rounded-xl px-4 py-2 col-span-1">Agregar</button>
+        </form>
+        <div id="roomList" class="mt-4 space-y-2"></div>
+      </div>
+      <div class="rounded-2xl p-4 bg-slate-900/60 border border-slate-800">
+        <h3 class="text-xl font-bold">Recursos</h3>
+        <form id="resForm" class="mt-3 grid grid-cols-3 gap-3">
+          <input id="resName" placeholder="Nombre" class="rounded-xl px-3 py-2 bg-slate-800 border border-slate-700"/>
+          <input id="resCode" placeholder="Código" class="rounded-xl px-3 py-2 bg-slate-800 border border-slate-700"/>
+          <input id="resType" placeholder="Tipo" class="rounded-xl px-3 py-2 bg-slate-800 border border-slate-700"/>
+          <button class="bg-cyan-700 rounded-xl px-4 py-2 col-span-3">Registrar</button>
+        </form>
+        <div id="resList" class="mt-4 space-y-2"></div>
+      </div>
+    </div>
+  </div>
+  <script src="./toast.js"></script>
+  <script src="./admin.js"></script>
+
+<!-- Formulario para agregar nuevas aulas -->
+<div class="rounded-2xl p-5 bg-slate-800/70 border border-slate-700 mt-6">
+  <h2 class="text-xl font-bold text-lime-300 mb-4">Agregar Nueva Aula</h2>
+  <form id="formNuevaAula" class="space-y-4">
+    <div>
+      <label class="block mb-1 text-sm">Nombre del Aula:</label>
+      <input type="text" id="aulaNombre" required class="w-full rounded p-2 text-black" />
+    </div>
+    <div>
+      <label class="block mb-1 text-sm">Módulo:</label>
+      <input type="text" id="aulaModulo" required class="w-full rounded p-2 text-black" />
+    </div>
+    <div>
+      <label class="block mb-1 text-sm">Color (opcional):</label>
+      <input type="color" id="aulaColor" value="#22c55e" class="w-full rounded p-1" />
+    </div>
+    <button type="submit" class="bg-lime-500 hover:bg-lime-600 px-4 py-2 rounded text-white">
+      Crear Aula
+    </button>
+    <p id="msgNuevaAula" class="text-sm mt-2"></p>
+  </form>
+</div>
+
+</body>
+</html>
